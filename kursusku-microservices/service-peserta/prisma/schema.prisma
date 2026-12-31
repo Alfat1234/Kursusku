@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  PESERTA
+  ADMIN
+}
+
+model Peserta {
+  id                 Int      @id @default(autoincrement())
+  nama               String
+  email              String   @unique
+  passwordHash       String
+  noHp               String?
+  jenjangPendidikan String?
+  alamat             String?
+  role               Role     @default(PESERTA)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}

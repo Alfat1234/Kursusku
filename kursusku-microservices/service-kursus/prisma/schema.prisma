@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Kursus {
+  id          Int      @id @default(autoincrement())
+  kode        String   @unique
+  judul       String
+  deskripsi   String?
+  pengajar    String?
+  jadwal      String?
+  kuota       Int      @default(20)
+  harga       Int      @default(0)
+  level       String?
+  silabus     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
